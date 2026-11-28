@@ -1,0 +1,34 @@
+{
+ "generatedBy": "packages/test-fixtures/reference/generate.py (Python decimal, independent of TS engine)",
+ "date": "2026-11-28",
+ "case": {
+  "P": 5000000,
+  "annual": "0.085",
+  "months": 180,
+  "lump": 500000,
+  "extra": 0,
+  "ret": "0.10",
+  "fee": "0.005",
+  "gtax": "0.125",
+  "H": 180
+ },
+ "expected": {
+  "invest": 1744975.1015366013,
+  "prepay": 1757113.501436441
+ },
+ "case2": {
+  "P": 3000000,
+  "annual": "0.09",
+  "months": 240,
+  "lump": 0,
+  "extra": 10000,
+  "ret": "0.08",
+  "fee": "0",
+  "gtax": "0",
+  "H": 120
+ },
+ "expected2": {
+  "invest": -329491.20805984066,
+  "prepay": -195591.16
+ }
+}

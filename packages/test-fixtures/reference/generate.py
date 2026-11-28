@@ -139,3 +139,36 @@ meta = {"generatedBy": "packages/test-fixtures/reference/generate.py (Python dec
 json.dump({**meta, "loans": loans}, open(os.path.join(OUT, "loans.json"), "w"), indent=1)
 json.dump({**meta, "new": tax_new, "old": tax_old, "oldSenior": tax_old_senior}, open(os.path.join(OUT, "tax.json"), "w"), indent=1)
 print("wrote", len(loans), "loan cases,", len(tax_new) + len(tax_old) + len(tax_old_senior), "tax cases")
+
+# ---------------- Tool 7 reference: invest-all vs prepay-all (deterministic) ----------------
+def t07_reference(P, annual, months, lump, extra, ret, fee, gtax, H):
+    """Straightforward re-implementation from the spec: same budget, same horizon, gains taxed at exit."""
+    i = D(annual) / 12
+    emi = emi_paise_ceil_rupee(rnd(D(P) * 100), i, months)  # paise
+    B = emi + rnd(D(extra) * 100)
+    mret = (((1 + D(ret)) * (1 - D(fee))) ** (D(1) / 12)) - 1
+    out = {}
+    for split in (0, 1):
+        bal = rnd(D(P) * 100); val = D(0); basis = D(0); paid_int = 0; end = months
+        for m in range(1, H + 1):
+            val = val * (1 + mret)
+            cash = B + (rnd(D(lump) * 100) if m == 1 else 0)
+            if bal > 0:
+                interest = rnd(D(bal) * i); pay = min(emi, bal + interest); bal = bal + interest - pay; paid_int += interest
+                cash -= pay
+                pre = (rnd(D(lump) * 100) if m == 1 else 0) * split + rnd(D(extra) * 100) * split
+                pre = min(pre, bal)
+                if pre > 0:
+                    bal -= pre; cash -= pre
+            val += D(cash); basis += D(cash)
+        gain = max(D(0), val - basis)
+        nw = (val - gain * D(gtax)) / 100 - D(bal) / 100
+        out["invest" if split == 0 else "prepay"] = float(nw)
+    return out
+
+t07 = {"case": dict(P=5000000, annual="0.085", months=180, lump=500000, extra=0, ret="0.10", fee="0.005", gtax="0.125", H=180)}
+t07["expected"] = t07_reference(**t07["case"])
+t07["case2"] = dict(P=3000000, annual="0.09", months=240, lump=0, extra=10000, ret="0.08", fee="0", gtax="0", H=120)
+t07["expected2"] = t07_reference(**t07["case2"])
+json.dump({**meta, **t07}, open(os.path.join(OUT, "t07.json"), "w"), indent=1)
+print("t07", t07["expected"], t07["expected2"])

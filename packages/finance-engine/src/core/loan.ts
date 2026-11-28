@@ -88,6 +88,8 @@ export interface LoanRow {
   principal: number;      // principal part of scheduled payment
   prepayment: number;     // prepaid principal
   prepaymentFee: number;
+  /** Prepayment requested this month above the outstanding balance (returned to borrower as cash). */
+  unusedPrepayment: number;
   closing: number;
   emi: number;            // EMI in force for this month
 }
@@ -169,9 +171,9 @@ export function amortize(spec: LoanSpec, horizonMonths?: number): LoanSchedule {
     bal = bal + interest - payment;
     // prepayment
     let pre = prepays.get(m) ?? 0;
-    let fee = 0;
+    let fee = 0, rowUnused = 0;
     if (pre > 0) {
-      if (pre > bal) { unused += pre - bal; pre = bal; }
+      if (pre > bal) { rowUnused = pre - bal; unused += rowUnused; pre = bal; }
       fee = Math.round(pre * feeRate);
       bal -= pre;
       if (bal > 0 && prepayMode === "reduce-emi") {
@@ -183,7 +185,7 @@ export function amortize(spec: LoanSpec, horizonMonths?: number): LoanSchedule {
     totalInterest += interest; totalPayments += payment; totalPrepaid += pre; totalFees += fee;
     rows.push({
       month: m, opening: R(opening), annualRate: annual, interest: R(interest), payment: R(payment),
-      principal: R(principalPart), prepayment: R(pre), prepaymentFee: R(fee), closing: R(bal), emi: R(currentEmi),
+      principal: R(principalPart), prepayment: R(pre), prepaymentFee: R(fee), unusedPrepayment: R(rowUnused), closing: R(bal), emi: R(currentEmi),
     });
     if (bal <= 0 && payoffMonth === null) payoffMonth = m;
   }
