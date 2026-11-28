@@ -5,6 +5,7 @@ import T02 from "./tools/T02DownPayment";
 import T08 from "./tools/T08EmergencyFund";
 import T03 from "./tools/T03Windfall";
 import T05 from "./tools/T05MultiGoal";
+import T04 from "./tools/T04Mobility";
 import T07 from "./tools/T07PrepayOrInvest";
 
 export const TOOL_COMPONENTS: Record<string, React.ComponentType<ToolUIProps>> = {
@@ -12,6 +13,7 @@ export const TOOL_COMPONENTS: Record<string, React.ComponentType<ToolUIProps>> =
   "down-payment": T02,
   "windfall": T03,
   "multi-goal": T05,
+  "mobility-premium": T04,
   "prepay-or-invest": T07,
   "emergency-fund": T08,
 };

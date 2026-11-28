@@ -4,3 +4,4 @@ export * from "./t02-down-payment";
 export * from "./t08-emergency-fund";
 export * from "./t03-windfall";
 export * from "./t05-multi-goal";
+export * from "./t04-mobility";
