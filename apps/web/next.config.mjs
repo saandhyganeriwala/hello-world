@@ -34,7 +34,7 @@ const nextConfig = {
   transpilePackages: ["@fdl/ui", "@fdl/finance-engine", "@fdl/tax-rules"],
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders("'none'") },
+      { source: "/((?!embed|checkout).*)", headers: securityHeaders("'none'") },
       { source: "/embed/:path*", headers: securityHeaders("*") },
       { source: "/checkout/:path*", headers: [{ key: "Content-Security-Policy", value: checkoutCsp }, { key: "Referrer-Policy", value: "no-referrer" }] },
       { source: "/checkout", headers: [{ key: "Content-Security-Policy", value: checkoutCsp }, { key: "Referrer-Policy", value: "no-referrer" }] },

@@ -105,7 +105,7 @@ export function LineChart({ series, height = 260, xFormat = (x) => String(x), yF
   const allY = series.flatMap((s) => [...s.points.map((p) => p.y), ...(s.band?.flatMap((b) => [b.lo, b.hi]) ?? [])]).concat(hLines.map((h) => h.y));
   let yMin = Math.min(...allY), yMax = Math.max(...allY);
   if (yZero) { yMin = Math.min(0, yMin); yMax = Math.max(0, yMax); }
-  const ticks = niceTicks(yMin, yMax, 5);
+  const ticks = niceTicks(yMin, yMax, Math.max(3, Math.min(6, Math.floor(ih / 42))));
   yMin = Math.min(yMin, ticks[0]); yMax = Math.max(yMax, ticks[ticks.length - 1]);
   const xMin = xs[0] ?? 0, xMax = xs[xs.length - 1] ?? 1;
   const X = (x: number) => m.l + (xMax === xMin ? iw / 2 : ((x - xMin) / (xMax - xMin)) * iw);
@@ -263,12 +263,14 @@ export function Heatmap({ xLabels, yLabels, values, format, ariaLabel, xTitle, y
               <th scope="row" style={{ fontWeight: 500 }}>{y}</th>
               {values[i].map((v, j) => {
                 const a = Math.abs(v) / max;
-                const dark = a > 0.55;
+                // Two contrast-safe bands: light cells (≤45% ink) carry dark text; dark cells (≥65% ink) carry light text.
+                const dark = v >= 0 && a >= 0.5;
+                const mix = v >= 0 ? (dark ? 65 + (a - 0.5) * 50 : a * 90) : Math.round(10 + a * 25);
                 return (
                   <td key={j} style={{
                     textAlign: "center", fontSize: 12,
-                    background: v >= 0 ? `color-mix(in srgb, var(--fdl-text) ${Math.round(a * 85)}%, var(--fdl-background))` : `repeating-linear-gradient(45deg, var(--fdl-background) 0 4px, color-mix(in srgb, var(--fdl-text) ${Math.round(15 + a * 40)}%, var(--fdl-background)) 4px 6px)`,
-                    color: v >= 0 && dark ? "var(--fdl-background)" : "var(--fdl-text)", fontWeight: 600,
+                    background: v >= 0 ? `color-mix(in srgb, var(--fdl-text) ${Math.round(mix)}%, var(--fdl-background))` : `repeating-linear-gradient(45deg, var(--fdl-background) 0 4px, color-mix(in srgb, var(--fdl-text) ${mix}%, var(--fdl-background)) 4px 6px)`,
+                    color: dark ? "var(--fdl-background)" : "var(--fdl-text)", fontWeight: 600,
                   }}>{format(v)}</td>
                 );
               })}

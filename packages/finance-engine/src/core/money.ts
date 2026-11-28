@@ -71,8 +71,9 @@ export function parseINR(input: string): number | null {
 export function formatPct(x: number, digits = 1): string {
   if (!Number.isFinite(x)) return "—";
   const v = x * 100;
-  const s = v.toFixed(digits).replace(/\.?0+$/, "");
-  return `${v < 0 ? "−" : ""}${s.replace("-", "")}%`;
+  let s = Math.abs(v).toFixed(digits);
+  if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, ""); // strip only fractional zeros (100 stays 100)
+  return `${v < 0 && s !== "0" ? "−" : ""}${s}%`;
 }
 
 export const toPaise = (rupees: number): number => Math.round(rupees * 100);

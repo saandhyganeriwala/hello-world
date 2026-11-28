@@ -58,7 +58,7 @@ describe("tool 6 — tax regime with a home loan", () => {
     const c = r.result!.oldWinsAtExtraDeductions!;
     if (c.status === "unique") {
       const x = c.crossings[0];
-      const tp = (d: number) => ({ ...emptyTaxpayer(), grossSalary: 18_00_000, basicPlusDA: 7_20_000, professionalTax: 2_500, otherIncome: 20_000, otherOldDeductions: d });
+      const tp = (d: number) => ({ ...emptyTaxpayer(), grossSalary: 18_00_000, basicPlusDA: 7_20_000, otherOldDeductions: d });
       expect(computeTax(tp(x + 2_000), IN_FY2025_26, "old").totalTax).toBeLessThanOrEqual(computeTax(tp(x + 2_000), IN_FY2025_26, "new").totalTax);
       expect(computeTax(tp(Math.max(0, x - 2_000)), IN_FY2025_26, "old").totalTax).toBeGreaterThanOrEqual(computeTax(tp(Math.max(0, x - 2_000)), IN_FY2025_26, "new").totalTax);
     } else expect(["always-positive", "always-negative", "multiple", "none"]).toContain(c.status);

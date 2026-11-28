@@ -59,8 +59,8 @@ export interface TaxRegimeResult {
 export const T06_DEMO: TaxRegimeInput = {
   ruleSetId: "IN-FY2025-26", residency: "resident", incomeType: "salaried",
   persons: [{
-    label: "You", ageBand: "below60", grossSalary: 18_00_000, basicPlusDA: 7_20_000, hraReceived: 0, professionalTax: 2_500, employerNps: 0,
-    otherIncome: 20_000, deduction80COther: 1_00_000, deduction80CCD1B: 0, deduction80D: 25_000, otherOldDeductions: 0,
+    label: "You", ageBand: "below60", grossSalary: 18_00_000, basicPlusDA: 7_20_000, hraReceived: 0, professionalTax: 0, employerNps: 0,
+    otherIncome: 0, deduction80COther: 50_000, deduction80CCD1B: 0, deduction80D: 0, otherOldDeductions: 0,
     rentPaidWithHome: 0, ownershipShare: 1, interestPaid: 2_50_000, principalRepaid: 1_00_000, eligibleAdditionalInterest: false,
   }],
   property: { use: "self-occupied", annualRent: 0, municipalTax: 0, preConstructionInterest: 0, yearOfCompletionIndex: 0 },

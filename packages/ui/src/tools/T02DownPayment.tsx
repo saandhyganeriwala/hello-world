@@ -145,8 +145,9 @@ export default function T02DownPayment(props: ToolUIProps) {
     const sel: Candidate = pick != null ? feasible[Math.min(pick, feasible.length - 1)] : (r.recommended ?? feasible[0]);
     const selIdx = feasible.indexOf(sel);
     const P = r.picks;
+    const prefKey = s.preference === "preserve-cash" ? "p" : s.preference === "reduce-debt" ? "r" : "b";
     const card = (c: Candidate | null, title: string, id: string) => c ? ({
-      id, title, highlight: r.recommended === c, tags: [...(r.recommended === c ? ["Your preference"] : []), ...(c.robust ? ["Robust"] : ["Not robust"])],
+      id, title, highlight: id === prefKey, tags: [...(id === prefKey ? ["Your preference"] : []), ...(c.robust ? ["Robust"] : ["Not robust"])],
       big: <Money v={c.downPayment} />, bigLabel: `Down payment · ${formatPct(c.pctOfPrice, 0)} of price`,
       rows: [
         { label: "EMI", value: <Money v={c.emi} /> },

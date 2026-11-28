@@ -1,4 +1,5 @@
 import type { ToolId } from "@fdl/finance-engine";
+import { MORE } from "./content-more";
 
 export interface ToolContent {
   seoTitle: string;
@@ -16,7 +17,7 @@ const COMMON_SOURCES = [
   { label: "Methodology and conventions for all tools", url: "/methodology" },
 ];
 
-export const CONTENT: Partial<Record<ToolId, ToolContent>> = {
+const BASE: Partial<Record<ToolId, ToolContent>> = {
   "buy-rent-wait": {
     seoTitle: "Buy, rent or wait? Life-path home buying simulator (India)",
     description: "Compare buying a home now, renting, or buying later — with relocation, job loss, child costs, RBI LTV limits, stamp duty, selling costs and capital gains. Free and private.",
@@ -107,3 +108,5 @@ export const CONTENT: Partial<Record<ToolId, ToolContent>> = {
     ],
   },
 };
+
+export const CONTENT: Partial<Record<ToolId, ToolContent>> = { ...BASE, ...MORE };

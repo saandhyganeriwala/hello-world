@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   emi, amortize, monthsToRepay, balanceAfter, rateFromEmi, principalFromEmi,
   effectiveAnnualToMonthly, monthlyToEffectiveAnnual, futureCost, toTodaysRupees, presentValue,
-  parseINR, formatINR, formatINRCompact, mulberry32, shockMatrix, percentile, findCrossings, irrMonthly, npvMonthly,
+  parseINR, formatINR, formatINRCompact, formatPct, mulberry32, shockMatrix, percentile, findCrossings, irrMonthly, npvMonthly,
   InvestmentAccount, monthlyFromShock, drawDown, validateProbabilities, validateCorrelation, triangular,
 } from "../src/core";
 import { refLoans, handLoans } from "@fdl/test-fixtures";
@@ -26,6 +26,15 @@ describe("money", () => {
     expect(formatINRCompact(1250000)).toBe("₹12.5 L");
     expect(formatINRCompact(45000)).toBe("₹45,000");
     expect(formatINR(NaN)).toBe("—");
+  });
+  it("percent formatting keeps integer zeros (regression: 100% must not become 1%)", () => {
+    expect(formatPct(1, 0)).toBe("100%");
+    expect(formatPct(0.3, 0)).toBe("30%");
+    expect(formatPct(0.2, 1)).toBe("20%");
+    expect(formatPct(0.085, 2)).toBe("8.5%");
+    expect(formatPct(0.105, 1)).toBe("10.5%");
+    expect(formatPct(-0.159, 1)).toBe("\u221215.9%");
+    expect(formatPct(0, 0)).toBe("0%");
   });
 });
 
