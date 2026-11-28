@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Decision Lab widgets — plain HTML example</title>
+  <!-- Deliberately hostile host CSS: widgets must be unaffected (Shadow DOM). -->
+  <style>
+    * { margin: 0; padding: 0; font-family: "Comic Sans MS", cursive !important; color: #c00; box-sizing: content-box; }
+    button { background: hotpink; border: 4px dashed lime; }
+    input { width: 40px; }
+    table { border: 5px solid blue; }
+    body { padding: 24px; max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 24px 0; }
+  </style>
+</head>
+<body>
+  <h1>Host page with hostile CSS</h1>
+
+  <!-- 1. Custom element (auto-registered by the IIFE bundle) -->
+  <fdl-tool tool="prepay-or-invest" theme="light"></fdl-tool>
+
+  <!-- 2. Programmatic mount with custom theme tokens, compact layout, no header -->
+  <h1>Second copy, custom theme</h1>
+  <div id="second"></div>
+
+  <script src="../../dist/fdl-widgets.iife.js"></script>
+  <script>
+    const m = FDL.mountTool(document.getElementById('second'), {
+      toolId: 'prepay-or-invest',
+      layout: 'compact',
+      showHeader: false,
+      theme: { base: 'dark', primary: '#e8e0c8', background: '#141414', fontFamily: 'Georgia, serif', radius: '2px' },
+      initialAssumptions: { lumpSum: 300000 }
+    });
+    // m.update({ theme: 'light' }); m.unmount();
+  </script>
+</body>
+</html>

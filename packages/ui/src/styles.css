@@ -97,7 +97,7 @@
 .fdl-step__nav { display: flex; gap: var(--fdl-space); justify-content: space-between; flex-wrap: wrap; }
 
 /* ---------- Fields ---------- */
-.fdl-field { display: grid; gap: 4px; }
+.fdl-field { display: grid; gap: 4px; align-content: start; }
 .fdl-field__label { font-size: 14px; font-weight: 550; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .fdl-field__unit { font-weight: 400; color: var(--fdl-muted); font-size: 12px; }
 .fdl-field__control { position: relative; display: flex; align-items: center; }
