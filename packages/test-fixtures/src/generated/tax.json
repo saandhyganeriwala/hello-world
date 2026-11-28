@@ -1,0 +1,262 @@
+{
+ "generatedBy": "packages/test-fixtures/reference/generate.py (Python decimal, independent of TS engine)",
+ "date": "2026-11-28",
+ "new": [
+  {
+   "taxable": 0,
+   "slab": 0.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 400000,
+   "slab": 0.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 400010,
+   "slab": 0.5,
+   "rebate": 0.5,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 800000,
+   "slab": 20000.0,
+   "rebate": 20000.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 1200000,
+   "slab": 60000.0,
+   "rebate": 60000.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 1200010,
+   "slab": 60001.5,
+   "rebate": 59991.5,
+   "surcharge": 0.0,
+   "total": 10
+  },
+  {
+   "taxable": 1210000,
+   "slab": 61500.0,
+   "rebate": 51500.0,
+   "surcharge": 0.0,
+   "total": 10400
+  },
+  {
+   "taxable": 1260000,
+   "slab": 69000.0,
+   "rebate": 9000.0,
+   "surcharge": 0.0,
+   "total": 62400
+  },
+  {
+   "taxable": 1270000,
+   "slab": 70500.0,
+   "rebate": 500.0,
+   "surcharge": 0.0,
+   "total": 72800
+  },
+  {
+   "taxable": 1600000,
+   "slab": 120000.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 124800
+  },
+  {
+   "taxable": 1725000,
+   "slab": 145000.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 150800
+  },
+  {
+   "taxable": 2400000,
+   "slab": 300000.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 312000
+  },
+  {
+   "taxable": 3000000,
+   "slab": 480000.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 499200
+  },
+  {
+   "taxable": 5000000,
+   "slab": 1080000.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 1123200
+  },
+  {
+   "taxable": 5010000,
+   "slab": 1083000.0,
+   "rebate": 0.0,
+   "surcharge": 7000.0,
+   "total": 1133600
+  },
+  {
+   "taxable": 5100000,
+   "slab": 1110000.0,
+   "rebate": 0.0,
+   "surcharge": 70000.0,
+   "total": 1227200
+  },
+  {
+   "taxable": 10000000,
+   "slab": 2580000.0,
+   "rebate": 0.0,
+   "surcharge": 258000.0,
+   "total": 2951520
+  },
+  {
+   "taxable": 10050000,
+   "slab": 2595000.0,
+   "rebate": 0.0,
+   "surcharge": 293000.0,
+   "total": 3003520
+  },
+  {
+   "taxable": 20000000,
+   "slab": 5580000.0,
+   "rebate": 0.0,
+   "surcharge": 837000.0,
+   "total": 6673680
+  },
+  {
+   "taxable": 20100000,
+   "slab": 5610000.0,
+   "rebate": 0.0,
+   "surcharge": 907000.0,
+   "total": 6777680
+  },
+  {
+   "taxable": 60000000,
+   "slab": 17580000.0,
+   "rebate": 0.0,
+   "surcharge": 4395000.0,
+   "total": 22854000
+  }
+ ],
+ "old": [
+  {
+   "taxable": 0,
+   "slab": 0.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 250000,
+   "slab": 0.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 500000,
+   "slab": 12500.0,
+   "rebate": 12500.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 500010,
+   "slab": 12502.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 13000
+  },
+  {
+   "taxable": 1000000,
+   "slab": 112500.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 117000
+  },
+  {
+   "taxable": 1750000,
+   "slab": 337500.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 351000
+  },
+  {
+   "taxable": 5000000,
+   "slab": 1312500.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 1365000
+  },
+  {
+   "taxable": 5050000,
+   "slab": 1327500.0,
+   "rebate": 0.0,
+   "surcharge": 35000.0,
+   "total": 1417000
+  },
+  {
+   "taxable": 10000000,
+   "slab": 2812500.0,
+   "rebate": 0.0,
+   "surcharge": 281250.0,
+   "total": 3217500
+  },
+  {
+   "taxable": 10100000,
+   "slab": 2842500.0,
+   "rebate": 0.0,
+   "surcharge": 351250.0,
+   "total": 3321500
+  },
+  {
+   "taxable": 50000000,
+   "slab": 14812500.0,
+   "rebate": 0.0,
+   "surcharge": 3703125.0,
+   "total": 19256250
+  },
+  {
+   "taxable": 50200000,
+   "slab": 14872500.0,
+   "rebate": 0.0,
+   "surcharge": 3843125.0,
+   "total": 19464250
+  }
+ ],
+ "oldSenior": [
+  {
+   "taxable": 300000,
+   "slab": 0.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 500000,
+   "slab": 10000.0,
+   "rebate": 10000.0,
+   "surcharge": 0.0,
+   "total": 0
+  },
+  {
+   "taxable": 900000,
+   "slab": 90000.0,
+   "rebate": 0.0,
+   "surcharge": 0.0,
+   "total": 93600
+  }
+ ]
+}

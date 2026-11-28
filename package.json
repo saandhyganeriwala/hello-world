@@ -1,0 +1,25 @@
+{
+  "name": "financial-decision-lab",
+  "private": true,
+  "version": "0.1.0",
+  "description": "India-first financial decision tools: free public site + licensed developer widgets. Zero LLM/runtime-service dependency.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "pnpm --filter @fdl/web dev",
+    "build": "pnpm -r --filter ./packages/** run --if-present build && pnpm --filter @fdl/web build",
+    "build:widgets": "pnpm --filter @fdl/widgets build",
+    "start": "pnpm --filter @fdl/web start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit && pnpm --filter @fdl/web typecheck",
+    "lint": "node scripts/lint.mjs",
+    "e2e": "pnpm --filter @fdl/web e2e",
+    "release:zip": "node scripts/build-release.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "3.2.7",
+    "@types/node": "22.10.2"
+  }
+}

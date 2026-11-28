@@ -1,0 +1,177 @@
+{
+ "generatedBy": "packages/test-fixtures/reference/generate.py (Python decimal, independent of TS engine)",
+ "date": "2026-11-28",
+ "loans": [
+  {
+   "name": "10L @12% 12m",
+   "spec": {
+    "principal": 1000000,
+    "annualRate": 0.12,
+    "months": 12
+   },
+   "expected": {
+    "initialEmi": 88849.0,
+    "totalInterest": 66185.33,
+    "totalPayments": 1066185.33,
+    "totalPrepaid": 0.0,
+    "totalFees": 0.0,
+    "payoffMonth": 12,
+    "finalEmi": 88849.0
+   },
+   "emiExact": 88848.7886783417
+  },
+  {
+   "name": "50L @8.5% 180m",
+   "spec": {
+    "principal": 5000000,
+    "annualRate": 0.085,
+    "months": 180
+   },
+   "expected": {
+    "initialEmi": 49237.0,
+    "totalInterest": 3862651.94,
+    "totalPayments": 8862651.94,
+    "totalPrepaid": 0.0,
+    "totalFees": 0.0,
+    "payoffMonth": 180,
+    "finalEmi": 49237.0
+   },
+   "emiExact": 49236.97789627966
+  },
+  {
+   "name": "64L @8.5% 240m",
+   "spec": {
+    "principal": 6400000,
+    "annualRate": 0.085,
+    "months": 240
+   },
+   "expected": {
+    "initialEmi": 55541.0,
+    "totalInterest": 6929643.51,
+    "totalPayments": 13329643.51,
+    "totalPrepaid": 0.0,
+    "totalFees": 0.0,
+    "payoffMonth": 240,
+    "finalEmi": 55541.0
+   },
+   "emiExact": 55540.686935394166
+  },
+  {
+   "name": "zero rate 12L 24m",
+   "spec": {
+    "principal": 1200000,
+    "annualRate": 0.0,
+    "months": 24
+   },
+   "expected": {
+    "initialEmi": 50000.0,
+    "totalInterest": 0.0,
+    "totalPayments": 1200000.0,
+    "totalPrepaid": 0.0,
+    "totalFees": 0.0,
+    "payoffMonth": 24,
+    "finalEmi": 50000.0
+   },
+   "emiExact": 50000.0
+  },
+  {
+   "name": "50L 8.5% 180m prepay 5L m1 reduce tenure",
+   "spec": {
+    "principal": 5000000,
+    "annualRate": 0.085,
+    "months": 180,
+    "prepayments": [
+     {
+      "month": 1,
+      "amount": 500000
+     }
+    ]
+   },
+   "expected": {
+    "initialEmi": 49237.0,
+    "totalInterest": 2781230.0,
+    "totalPayments": 7281230.0,
+    "totalPrepaid": 500000.0,
+    "totalFees": 0.0,
+    "payoffMonth": 148,
+    "finalEmi": 49237.0
+   },
+   "emiExact": 49236.97789627966
+  },
+  {
+   "name": "50L 8.5% 180m prepay 5L m1 reduce emi",
+   "spec": {
+    "principal": 5000000,
+    "annualRate": 0.085,
+    "months": 180,
+    "prepayments": [
+     {
+      "month": 1,
+      "amount": 500000
+     }
+    ],
+    "prepayMode": "reduce-emi"
+   },
+   "expected": {
+    "initialEmi": 49237.0,
+    "totalInterest": 3478805.36,
+    "totalPayments": 7978805.36,
+    "totalPrepaid": 500000.0,
+    "totalFees": 0.0,
+    "payoffMonth": 180,
+    "finalEmi": 44300.0
+   },
+   "emiExact": 49236.97789627966
+  },
+  {
+   "name": "50L 8.5% 180m reset to 10.5% m25 tenure",
+   "spec": {
+    "principal": 5000000,
+    "annualRate": 0.085,
+    "months": 180,
+    "rateChanges": [
+     {
+      "month": 25,
+      "annualRate": 0.105
+     }
+    ],
+    "maxMonths": 360
+   },
+   "expected": {
+    "initialEmi": 49237.0,
+    "totalInterest": 6018024.85,
+    "totalPayments": 11018024.85,
+    "totalPrepaid": 0.0,
+    "totalFees": 0.0,
+    "payoffMonth": 224,
+    "finalEmi": 49237.0
+   },
+   "emiExact": 49236.97789627966
+  },
+  {
+   "name": "30L 9% 120m prepay 2L m12 fee 2%",
+   "spec": {
+    "principal": 3000000,
+    "annualRate": 0.09,
+    "months": 120,
+    "prepayments": [
+     {
+      "month": 12,
+      "amount": 200000
+     }
+    ],
+    "prepaymentFeeRate": 0.02
+   },
+   "expected": {
+    "initialEmi": 38003.0,
+    "totalInterest": 1329238.78,
+    "totalPayments": 4129238.78,
+    "totalPrepaid": 200000.0,
+    "totalFees": 4000.0,
+    "payoffMonth": 109,
+    "finalEmi": 38003.0
+   },
+   "emiExact": 38002.73212507485
+  }
+ ]
+}
