@@ -1,10 +1,12 @@
 import React from "react";
 import type { ToolUIProps } from "./registry-ui";
 import T01 from "./tools/T01BuyRentWait";
+import T02 from "./tools/T02DownPayment";
 import T07 from "./tools/T07PrepayOrInvest";
 
 export const TOOL_COMPONENTS: Record<string, React.ComponentType<ToolUIProps>> = {
   "buy-rent-wait": T01,
+  "down-payment": T02,
   "prepay-or-invest": T07,
 };
 
