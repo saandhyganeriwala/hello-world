@@ -17,6 +17,48 @@ const COMMON_SOURCES = [
 ];
 
 export const CONTENT: Partial<Record<ToolId, ToolContent>> = {
+  "buy-rent-wait": {
+    seoTitle: "Buy, rent or wait? Life-path home buying simulator (India)",
+    description: "Compare buying a home now, renting, or buying later — with relocation, job loss, child costs, RBI LTV limits, stamp duty, selling costs and capital gains. Free and private.",
+    intro: [
+      "Most rent-vs-buy calculators compare one smooth path. Real lives aren't smooth: people relocate, lose income for a while, support family or need a bigger home. This simulator runs three paths — buy now, keep renting, or rent and then buy — through the same life events, with the same savings, income and horizon.",
+      "It reports wealth on a liquidation basis (as if you sold everything, after costs and taxes) and, separately, the lowest point of your accessible money, because a path can win on paper and still run out of cash in a bad year.",
+    ],
+    example: { title: "Worked example (illustrative)", body: [
+      "A ₹1 crore home, comparable rent ₹30,000, ₹30 lakh of liquid savings, ₹1.8 lakh monthly take-home, ₹70,000 of other essential spending, loan at 8.5% for 20 years, and a relocation in year 4.",
+      "For a loan above ₹75 lakh, RBI's ceiling of 75% of the lender-eligible value means a ₹25 lakh minimum down payment. Add 6% stamp duty, 1% registration, 1% brokerage, furnishing and moving, and about ₹35.5 lakh is needed upfront — more than the ₹30 lakh available. The tool says so plainly, shows the gap and the price your savings can support, and compares renting with buying later instead.",
+    ] },
+    assumptions: [
+      "Equal starting savings, income and non-housing spending across paths; housing is the only difference.",
+      "Maximum loan follows RBI LTV bands on the lender-eligible value (stamp duty and registration are paid in cash), or your lender's lower cap.",
+      "Rent rises once a year from the lease start; ownership costs rise with inflation.",
+      "Surplus cash first refills your chosen cash reserve, then is invested; deficits draw cash, then investments, then are recorded as unfunded.",
+      "Selling costs and capital-gains tax are deducted whenever a home is sold, and in the liquidation-basis net worth.",
+    ],
+    limitations: [
+      "House-price growth, rent growth and returns are your assumptions — no market data feed is used.",
+      "Capital-gains reinvestment exemptions and indexation choices are not modelled; a flat rate is used.",
+      "Rental income from letting out uses a simplified tax treatment.",
+      "Lenders also assess income (FOIR) and credit history; feasibility here covers LTV and cash only.",
+    ],
+    method: [
+      "Monthly ledger: growth → income and spending (incl. events) → housing costs → relocation/sale/purchase → surplus or deficit.",
+      "Rent-then-buy purchases at the then-current price; if cash or financing falls short, it is reported as a financing failure and the path keeps renting.",
+      "Break-even stay: the first month after which buying's liquidation net worth stays at or above renting's, without events.",
+      "What-could-flip: for each driver, the value that equalises outcomes at the horizon, found by scanning a range and refining every crossing.",
+      "Simulation: 1,000 seeded paths with correlated investment and house-price shocks and Bernoulli life events, shared by all three paths.",
+    ],
+    sources: [
+      { label: "RBI housing-finance LTV directions (verify lender applicability)", url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12939" },
+      { label: "Methodology and conventions", url: "/methodology" },
+    ],
+    faqs: [
+      { q: "Why does the tool say I can't buy?", a: "Because the lender can finance only a share of the eligible property value, and stamp duty, registration, brokerage and furnishing must be paid in cash. If your savings don't cover both, buying now isn't feasible — the tool shows by how much." },
+      { q: "Is buying always better in the long run?", a: "No. It depends on the price-to-rent ratio, rent and price growth, investment returns, transaction costs and how long you stay. The 'What could flip this?' section shows the thresholds." },
+      { q: "Does it count the value of stability?", a: "Only if you enter it, and only separately. Non-financial value is never mixed into the wealth figures." },
+      { q: "What happens if I have to move soon after buying?", a: "Add a relocation event and choose sell, rent out, or return. The tool includes overlapping EMI and rent, sale delays, discounts, selling costs and tax." },
+    ],
+  },
   "prepay-or-invest": {
     seoTitle: "Prepay home loan or invest? Break-even return calculator (India)",
     description: "Compare prepaying your home loan with investing the same money: net worth, liquidity, interest saved, break-even return, rate-reset and market stress. Free, private, no sign-up.",

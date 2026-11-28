@@ -10,3 +10,4 @@ export * from "./reserves";
 export * from "./validate";
 export * from "./meta";
 export * from "./scheduler";
+export * from "./property";
