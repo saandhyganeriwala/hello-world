@@ -4,12 +4,14 @@ import T01 from "./tools/T01BuyRentWait";
 import T02 from "./tools/T02DownPayment";
 import T08 from "./tools/T08EmergencyFund";
 import T03 from "./tools/T03Windfall";
+import T05 from "./tools/T05MultiGoal";
 import T07 from "./tools/T07PrepayOrInvest";
 
 export const TOOL_COMPONENTS: Record<string, React.ComponentType<ToolUIProps>> = {
   "buy-rent-wait": T01,
   "down-payment": T02,
   "windfall": T03,
+  "multi-goal": T05,
   "prepay-or-invest": T07,
   "emergency-fund": T08,
 };
