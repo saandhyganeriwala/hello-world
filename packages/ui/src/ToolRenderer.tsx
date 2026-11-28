@@ -7,6 +7,7 @@ import T03 from "./tools/T03Windfall";
 import T05 from "./tools/T05MultiGoal";
 import T04 from "./tools/T04Mobility";
 import T09 from "./tools/T09FamilySupport";
+import T10 from "./tools/T10PropertyVsFinancial";
 import T07 from "./tools/T07PrepayOrInvest";
 
 export const TOOL_COMPONENTS: Record<string, React.ComponentType<ToolUIProps>> = {
@@ -18,6 +19,7 @@ export const TOOL_COMPONENTS: Record<string, React.ComponentType<ToolUIProps>> =
   "prepay-or-invest": T07,
   "emergency-fund": T08,
   "family-support": T09,
+  "property-vs-financial": T10,
 };
 
 export function ToolRenderer({ toolId, ...rest }: ToolUIProps & { toolId: string }) {
