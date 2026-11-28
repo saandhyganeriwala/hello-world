@@ -307,7 +307,7 @@ export function runT07(i: PrepayInput): ResultEnvelope<PrepayResult> {
     "Tax savings use a constant marginal rate and cap you supply; actual savings depend on your full return (see the tax regime tool).",
     "Investment returns are illustrative assumptions, not forecasts. No specific product is recommended.",
   ];
-  if (!v.ok) return envelope("prepay-or-invest", { ok: false, issues: v.issues, result: null, assumptions, warnings: [], limitations });
+  if (!v.ok) return envelope<PrepayResult>("prepay-or-invest", { ok: false, issues: v.issues, result: null, assumptions, warnings: [], limitations });
   const p = prepare(i);
   const det = deterministicReturns(p, p.investAnnual);
   const strategies = p.strategies.map((s) => runStrategy(i, p, s, det, true));

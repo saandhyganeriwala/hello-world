@@ -1,0 +1,13 @@
+import React from "react";
+import type { ToolUIProps } from "./registry-ui";
+import T07 from "./tools/T07PrepayOrInvest";
+
+export const TOOL_COMPONENTS: Record<string, React.ComponentType<ToolUIProps>> = {
+  "prepay-or-invest": T07,
+};
+
+export function ToolRenderer({ toolId, ...rest }: ToolUIProps & { toolId: string }) {
+  const C = TOOL_COMPONENTS[toolId];
+  if (!C) return <p className="fdl-callout">This tool is not available in this build.</p>;
+  return <C {...rest} />;
+}
