@@ -7,3 +7,4 @@ export * from "./t05-multi-goal";
 export * from "./t04-mobility";
 export * from "./t09-family-support";
 export * from "./t10-property-vs-financial";
+export * from "./t06-tax-regime";
