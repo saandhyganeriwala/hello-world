@@ -1,3 +1,4 @@
 export * from "./t07-prepay-or-invest";
 export * from "./t01-buy-rent-wait";
 export * from "./t02-down-payment";
+export * from "./t08-emergency-fund";
