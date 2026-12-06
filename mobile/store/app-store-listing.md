@@ -14,31 +14,33 @@
 ## Version page (Distribution → iOS App → 1.0)
 
 **Promotional text (170):**
-Record orders, payments, leads and tasks by typing, a voice note or a screenshot. CRUD.chat turns them into a shared app for your team. No spreadsheets, no formulas.
+Record orders, payments, leads and tasks by typing, a voice note or a screenshot, and share them with your team. 10 free AI actions; more with CRUD.chat Pro.
 
 **Description (4000):**
 CRUD.chat is the simplest way for a small team to keep its business records, without spreadsheets.
 
-Record anything the way you'd tell a colleague: type a message, send a voice note or share a screenshot. "Order from Kashish, 45 boxes at 500 each, deliver Hyderabad" becomes an order with the customer, quantity, amount and delivery filled in. A screenshot of a customer's message or a bill is read for you.
+Record anything the way you'd tell a colleague: type a message, send a voice note or share a screenshot. "Order from Kashish, 45 boxes at 500 each, deliver Hyderabad" becomes an order with the customer, quantity, amount and delivery filled in.
 
-EVERYTHING IN ITS PLACE
-• Sections such as Orders, Payments, Leads, Tasks and Inventory appear automatically from what you record
-• See each section the way that suits it: list, table, pipeline board, calendar, chart, ledger or tracker
+FREE TO USE
+• Sections such as Orders, Payments, Leads, Tasks and Inventory
+• See each section as a list, table, pipeline board, calendar, chart, ledger or tracker
 • Edit any record right where you see it
-• Import your Excel or CSV files, and export to CSV any time
+• Import Excel or CSV files, and export to CSV or Excel any time
+• Invite up to 3 people to a workspace; everyone sees changes instantly
+• Viewing, editing, searching, importing and exporting are always free
 
-JUST ASK
-• "How much is pending from Hotel Orchid?" or "Top customers this month?", answered from your own records
-• Change the app by asking: "show leads as a pipeline", "add a chart of sales by product", or describe any view you want and CRUD.chat builds it
+AI FEATURES (10 FREE AI ACTIONS, THEN CRUD.CHAT PRO)
+These use AI actions. Every person gets 10 free AI actions to try them; after that they require a CRUD.chat Pro subscription:
+• Turning typed messages and voice notes (English or Hinglish) into records
+• Reading screenshots, photos and PDFs, such as a customer's WhatsApp message or a bill
+• Answering questions from your records, like "How much is pending from Hotel Orchid?"
+• Changing the app when you ask, such as "show leads as a pipeline", or building a custom view you describe
+AI features are optional and only run after you allow them in the app.
 
-BUILT FOR TEAMS
-• Invite your team with a link; everyone sees changes instantly
-• Messages in English or Hinglish
-• Works on iPhone, iPad and in any browser at crud.chat
-
-PLANS
-• Free: 10 AI actions per person to try it, up to 3 people in a workspace. Viewing, editing and searching are always free.
-• CRUD.chat Pro (auto-renewing monthly subscription): up to 10 people in the workspace and about 500 AI actions a month (fair use).
+CRUD.CHAT PRO (PAID SUBSCRIPTION)
+CRUD.chat Pro is an auto-renewing monthly subscription, bought in the app for one workspace (₹499 a month in India; the price for your country is shown in the app before you buy). It includes:
+• About 500 AI actions a month for the workspace (fair use)
+• Up to 10 people in the workspace
 
 Payment is charged to your Apple ID at confirmation of purchase. The subscription renews automatically each month unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period. Manage or cancel it in your Apple ID account settings.
 

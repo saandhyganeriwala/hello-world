@@ -25,6 +25,16 @@ const fail = (c: Context, e: unknown) => {
 iap.use("/iap/apple", requireUser);
 iap.use("/iap/google", requireUser);
 
+// The app reports how loading the subscription from the store went (so a failed load in review or
+// TestFlight shows up in the server logs with the store's own reason). Logged only; nothing is stored.
+iap.post("/iap/diag", async (c) => {
+  const b: any = await c.req.json().catch(() => ({}));
+  const clip = (v: unknown, n = 300) => String(v ?? "").slice(0, n);
+  console.log(JSON.stringify({ iapDiag: clip(b.event, 40), store: clip(b.store, 10), product: clip(b.productId, 80), found: Number(b.found) || 0,
+    error: clip(b.error), ua: clip(c.req.header("user-agent"), 160) }));
+  return c.body(null, 204);
+});
+
 iap.post("/iap/apple", async (c) => {
   const user = c.get("user");
   try {

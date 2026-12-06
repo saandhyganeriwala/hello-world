@@ -625,6 +625,10 @@ body.busy #topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px
 .ai-c p{margin:0 0 10px}.ai-c ul{margin:0 0 10px;padding-left:18px}.ai-c li{margin:3px 0}
 .ai-c .ai-h{margin:12px 0 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .ai-c a{color:var(--fg)}
+.pc-terms{font-size:13.5px;line-height:1.5;color:var(--fg-2);background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:10px 0}
+.pc-retry{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--fg);text-decoration:underline;cursor:pointer}
+.pc-links{display:flex;justify-content:center;gap:18px;margin:10px 0 2px;font-size:14px;font-weight:650}
+.pc-links a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .ws-lbl{margin:14px 4px 4px}.ws-lbl:first-of-type{margin-top:2px}
 .row-item.cur{background:var(--surface-2)}
 .ws-tile.add{background:transparent;border:1.5px dashed var(--border-strong);color:var(--muted)}
@@ -1697,14 +1701,25 @@ async function cancelSub(btn){
 /* ---- In-app purchases (inside the iOS / Android apps) ---- */
 const iapProduct=()=>((state.config||{}).plans||{}).iapProductId||'chat.crud.pro.monthly';
 const storeName=()=>IOS_APP?'App Store':'Google Play';
-let storeProduct=null, storeProductTried=false;
-async function loadStoreProduct(){ if(storeProduct||!NATIVE) return storeProduct;
-  try{ const r=await nativeCall('Store','getProducts',{ids:[iapProduct()]}); storeProduct=(r.products||[])[0]||null; }catch(e){ storeProduct=null; }
-  storeProductTried=true; return storeProduct; }
+let storeProduct=null, storeProductTried=false, storeLoading=null;
+// Loads the subscription from the App Store / Google Play. A failed load isn't remembered (the next plan screen
+// or tap tries again), and every attempt is reported to the server so a failure shows up in its logs.
+function loadStoreProduct(){ if(storeProduct||!NATIVE) return Promise.resolve(storeProduct); if(storeLoading) return storeLoading;
+  storeLoading=(async()=>{ let err='', found=0;
+    try{ const r=await withTimeout(nativeCall('Store','getProducts',{ids:[iapProduct()]}),15000); const list=(r&&r.products)||[]; found=list.length; storeProduct=list[0]||null; }
+    catch(e){ storeProduct=null; err=String(e&&e.message||e); }
+    storeProductTried=true; storeLoading=null;
+    try{ fetch('/api/iap/diag',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+      body:JSON.stringify({event:'products',store:IOS_APP?'apple':'google',productId:iapProduct(),found,error:err})}).catch(()=>{}); }catch(e){}
+    return storeProduct; })();
+  return storeLoading; }
+// Terms of Use: on iPhone/iPad, Apple's standard licence agreement (EULA), as the App Store listing says.
+const termsUrl=()=>IOS_APP?'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/':'https://crud.chat/terms';
+const termsLabel=()=>IOS_APP?'Terms of Use (EULA)':'Terms of Use';
 function storePlanCard(b,pro,st,h){
   const sub=b.subscription, prov=sub&&sub.provider, subscribed=pro&&sub&&['active','pending','cancelling'].includes(sub.status), sp=storeProduct;
   const mine=prov==='apple'&&IOS_APP||prov==='google'&&ANDROID_APP;
-  h+='<div class="pro-card"><div class="pc-head"><span class="pc-name">CRUD.chat Pro</span><span class="pc-price">'+(sp?esc(sp.price)+'<small>/ month</small>':'')+'</span></div><ul class="pc-list">'+
+  h+='<div class="pro-card"><div class="pc-head"><span class="pc-name">'+esc((sp&&sp.title)||'CRUD.chat Pro')+'</span><span class="pc-price">'+(sp?esc(sp.price)+'<small>/ month</small>':'')+'</span></div><ul class="pc-list">'+
     '<li>'+svg('check')+'Up to '+b.proMembers+' people in the workspace</li>'+
     '<li>'+svg('check')+'About '+n(b.proActions)+' AI actions a month (fair use)</li>'+
     '<li>'+svg('check')+'Questions, screenshots, imports and custom views</li></ul>';
@@ -1714,17 +1729,19 @@ function storePlanCard(b,pro,st,h){
   } else if(subscribed||pro){
     h+='<div class="note" style="text-align:center">This workspace is on Pro'+(b.periodEnds?' until '+dLong(b.periodEnds):'')+'.</div>';
   } else {
-    h+='<button class="auth-btn" id="storeBuy" style="width:100%"'+(storeProductTried&&!sp?' disabled':'')+'>'+(sp?'Upgrade this workspace · '+esc(sp.price)+' / month':storeProductTried?'Not available right now':'Upgrade this workspace')+'</button>'+
+    // Everything Apple asks for next to the purchase: the subscription's name, its length, its price, and links
+    // to the Terms of Use (EULA) and Privacy Policy.
+    h+='<div class="pc-terms"><div><b>'+esc((sp&&sp.title)||'CRUD.chat Pro')+'</b> · monthly subscription (1 month)</div>'+
+        '<div>'+(sp?'<b>'+esc(sp.price)+' per month</b>, renews automatically every month until cancelled.':storeProductTried?'Couldn’t load the price from '+storeName()+'. <button class="pc-retry" id="storeRetry">Try again</button>':'Loading the price from '+storeName()+'…')+'</div></div>'+
+      '<button class="auth-btn" id="storeBuy" style="width:100%">'+(sp?'Upgrade this workspace · '+esc(sp.price)+' / month':'Upgrade this workspace')+'</button>'+
       '<div class="note" style="text-align:center">'+(b.actionsLeft>0?'Your '+b.actionsLeft+' unused free actions move into your first month. ':'')+
-      'Payment is charged to your '+(IOS_APP?'Apple ID':'Google Play account')+'. The subscription renews every month unless cancelled at least 24 hours before the end of the current period; manage or cancel it in your '+(IOS_APP?'Apple ID':'Google Play')+' settings. '+
-      // iPhone/iPad: Apple's standard licence agreement is the Terms of Use (EULA), as the App Store listing says.
-      (IOS_APP?'<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use (EULA)</a> · ':'<a href="https://crud.chat/terms" target="_blank" rel="noopener">Terms of Use</a> · ')+
-      '<a href="https://crud.chat/privacy" target="_blank" rel="noopener">Privacy Policy</a></div>'+
+      'Payment is charged to your '+(IOS_APP?'Apple ID':'Google Play account')+' at confirmation of purchase. The subscription renews automatically every month unless cancelled at least 24 hours before the end of the current period; your account is charged for renewal within 24 hours before the period ends. Manage or cancel it in your '+(IOS_APP?'Apple ID account settings':'Google Play subscriptions')+'.</div>'+
+      '<div class="pc-links"><a href="'+termsUrl()+'" target="_blank" rel="noopener">'+termsLabel()+'</a><a href="https://crud.chat/privacy" target="_blank" rel="noopener">Privacy Policy</a></div>'+
       '<button class="btn" id="storeRestore" style="width:100%;justify-content:center;margin-top:8px">Restore purchases</button>';
   }
   h+='</div><div class="note">An action is one thing CRUD works out for you — recording a message, answering a question, reading a screenshot or changing a view. Viewing, editing and searching are always free.</div>';
   openSheet(h);
-  if(!storeProduct&&!storeProductTried) loadStoreProduct().then(()=>{ if(!$('#sheetScrim').hidden&&$('#storeBuy')) planSheet(); });
+  if(!storeProduct&&!storeLoading&&$('#storeBuy')){ const first=!storeProductTried; loadStoreProduct().then(p=>{ if((p||first)&&!$('#sheetScrim').hidden&&$('#storeBuy')) planSheet(); }); }
 }
 // Sends one store purchase to our server (which checks it with Apple / Google); then lets the store forget it.
 async function sendPurchase(p){
@@ -1734,6 +1751,7 @@ async function sendPurchase(p){
 function afterPurchase(out){ if(out&&out.state&&out.workspaceId===state.current) applyServerState(out.state); }
 async function storeBuy(btn){
   btn.disabled=true; btn.textContent='Opening '+storeName()+'…';
+  if(!storeProduct&&!(await loadStoreProduct())){ toast('Couldn’t reach '+storeName()+' just now. Check your connection and try again.'); planSheet(); return; }
   try{
     const r=await nativeCall('Store','purchase',{productId:iapProduct(),accountToken:ws().id});
     if(r.status==='cancelled'){ planSheet(); return; }
@@ -2674,6 +2692,9 @@ function menuSheet(){
     '<button class="row-item" id="mFeedback"><span>'+svg('chat')+'</span><span>Send feedback<span class="sub">Ideas, problems, anything</span></span></button>'+
     '<button class="row-item" id="mName"><span>'+svg('person')+'</span><span>'+esc(u.name||'Your name')+'<span class="sub">'+esc(u.email||u.phone||'')+'</span></span></button>'+
     '<div class="sdiv"></div>'+
+    '<a class="row-item" href="'+termsUrl()+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span>'+svg('note')+'</span><span>'+termsLabel()+'</span></a>'+
+    '<a class="row-item" href="https://crud.chat/privacy" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span>'+svg('note')+'</span><span>Privacy Policy</span></a>'+
+    '<div class="sdiv"></div>'+
     '<button class="row-item danger" id="mLogout"><span>'+svg('logout')+'</span><span>Log out</span></button>'+
     '<button class="row-item danger" id="mDelete"><span>'+svg('trash')+'</span><span>Delete account</span></button>');
 }
@@ -3370,6 +3391,7 @@ function sheetClick(e){
   if(e.target.closest('#goOtherWs')){ const id=e.target.closest('#goOtherWs').dataset.wsid; closeSheet(); switchWorkspace(id); return; }
   if(e.target.closest('#closeElsewhere')){ closeSheet(); return; }
   if(e.target.closest('#storeRestore')){ storeRestore(e.target.closest('#storeRestore')); return; }
+  if(e.target.closest('#storeRetry')){ storeProductTried=false; planSheet(); return; }
   if(e.target.closest('#storeManage')){ nativeCall('Store','manage',{productId:iapProduct()}).catch(()=>{}); return; }
   if(e.target.closest('#mPlan')){ planSheet(); return; }
   if(sheetViewClick(e)) return;
