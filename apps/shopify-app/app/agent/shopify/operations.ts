@@ -7,7 +7,7 @@ export const SHOP_CONTEXT = `#graphql
   query ShopContext {
     shop { name currencyCode ianaTimezone myshopifyDomain primaryDomain { url } }
     currentAppInstallation { id }
-    publications(first: 20) { nodes { id name } }
+    publications(first: 20) { nodes { id catalog { title } } }
   }`;
 
 export const SHOP_BASICS = `#graphql
@@ -25,7 +25,9 @@ export const PUBLICATIONS = `#graphql
     publications(first: 20) {
       nodes {
         id
-        name
+        catalog {
+          title
+        }
       }
     }
   }

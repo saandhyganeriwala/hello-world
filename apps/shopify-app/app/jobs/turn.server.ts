@@ -446,10 +446,12 @@ async function ensureShopFacts(
   if (!shop.onlineStorePublicationId) {
     try {
       const data = await api.query<{
-        publications: { nodes: { id: string; name: string }[] };
+        publications: {
+          nodes: { id: string; catalog: { title: string } | null }[];
+        };
       }>(PUBLICATIONS);
       const publication = data.publications.nodes.find(
-        (p) => p.name.toLowerCase() === "online store",
+        (p) => p.catalog?.title?.toLowerCase() === "online store",
       );
       if (publication) update.onlineStorePublicationId = publication.id;
     } catch (error) {

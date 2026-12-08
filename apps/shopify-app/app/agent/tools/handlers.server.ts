@@ -697,10 +697,12 @@ export async function onlineStorePublicationId(
   if (ctx.shop.onlineStorePublicationId)
     return ctx.shop.onlineStorePublicationId;
   const data = await ctx.api.query<{
-    publications: { nodes: { id: string; name: string }[] };
+    publications: {
+      nodes: { id: string; catalog: { title: string } | null }[];
+    };
   }>(Q.SHOP_CONTEXT);
   const pub = data.publications.nodes.find(
-    (p) => p.name.toLowerCase() === "online store",
+    (p) => p.catalog?.title?.toLowerCase() === "online store",
   );
   if (pub) {
     ctx.shop.onlineStorePublicationId = pub.id;

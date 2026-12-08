@@ -158,7 +158,12 @@ function handle(name: string, vars: Record<string, any>): unknown {
         },
         currentAppInstallation: { id: "gid://shopify/AppInstallation/1" },
         publications: {
-          nodes: [{ id: "gid://shopify/Publication/1", name: "Online Store" }],
+          nodes: [
+            {
+              id: "gid://shopify/Publication/1",
+              catalog: { title: "Online Store" },
+            },
+          ],
         },
       };
     case "ShopBasics":
@@ -172,7 +177,12 @@ function handle(name: string, vars: Record<string, any>): unknown {
     case "Publications":
       return {
         publications: {
-          nodes: [{ id: "gid://shopify/Publication/1", name: "Online Store" }],
+          nodes: [
+            {
+              id: "gid://shopify/Publication/1",
+              catalog: { title: "Online Store" },
+            },
+          ],
         },
       };
     case "SearchProducts": {
