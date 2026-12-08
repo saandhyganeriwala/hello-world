@@ -245,7 +245,7 @@ It asks for each item from C1, one at a time, and says where to find it. Paste (
 npm run storemate
 ```
 
-1. A box appears with your **Callback URL** and **Verify token**. Keep this window open; you'll paste these into Meta in C8.
+1. A box says ngrok is connected. **Don't go to Meta yet.**
 2. The **first time**, the Shopify part asks a few questions. Use the arrow keys and Enter:
    - **Log in**: press Enter; your browser opens. Log in to your Shopify Partner account, then come back to Terminal.
    - **"Create this project as a new app on Shopify?"** → choose **Yes**, and name it `Storemate`.
@@ -253,13 +253,14 @@ npm run storemate
    - **Update URLs?** → **Yes**.
 3. When you see **"Press p to open"**, press **p**. Your browser opens your test store's admin and asks to **install Storemate**. Click **Install**.
 4. You're in: Storemate's **Home** page shows inside your Shopify admin.
+5. Look back at the Terminal window. Within a minute a box starting with **READY** appears, showing your **Callback URL** and **Verify token**. Now is the time for C8. Keep the Terminal window open.
 
-### C8. Paste the two values into Meta (one time)
+### C8. Paste the two values into Meta (one time, only after the READY box appears)
 
-In the Meta "Configure Webhooks" screen:
+Meta tests your address the moment you click "Verify and save", so Storemate must be running at that moment. That's why you wait for the READY box. In the Meta "Configure Webhooks" screen:
 
-1. **Callback URL**: paste the Callback URL from the box in Terminal (it ends in `/webhooks/whatsapp`).
-2. **Verify token**: paste the Verify token from the box.
+1. **Callback URL**: paste the Callback URL from the READY box (it ends in `/webhooks/whatsapp`).
+2. **Verify token**: paste the Verify token from the READY box.
 3. Leave the certificate switch **off** → click **Verify and save**.
 4. Tick these fields: `messages`, `group_lifecycle_update`, `group_participants_update`, `group_settings_update`, `group_status_update`.
 5. **Publish the Meta app** (App settings → Basic → fill in the privacy policy URL, icon and category → Publish). Until then, real WhatsApp messages won't arrive.
@@ -287,7 +288,7 @@ Copy the last lines from the Terminal window (or take a screenshot) and send the
 | `npm: command not found` | Node.js isn't installed (C2), or close Terminal and open it again. |
 | `No settings yet` | Run `npm run configure`. |
 | `Couldn't connect ngrok` | Check the ngrok token and address: run `npm run configure` again. |
-| Meta: "callback URL couldn't be verified" | Storemate must be running (C7) when you click Verify and save. |
+| Meta: "callback URL couldn't be verified" | Wait for the READY box in Terminal before clicking Verify and save, and keep Terminal open. |
 | "Storemate needs an active plan" on WhatsApp | Run `npm run configure`, then restart; it sets the test plan automatically. |
 
 ### Advanced (for developers)

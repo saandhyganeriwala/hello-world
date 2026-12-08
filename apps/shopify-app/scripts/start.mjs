@@ -57,12 +57,9 @@ if (env.NGROK_AUTHTOKEN && env.NGROK_DOMAIN) {
     const url = listener.url();
     const line = "=".repeat(72);
     console.log(`\n${line}
- ngrok is connected. In Meta's "Configure Webhooks" screen, use:
-
-   Callback URL:  ${url}/webhooks/whatsapp
-   Verify token:  ${env.WHATSAPP_VERIFY_TOKEN ?? "(run npm run configure to create one)"}
-
- Click "Verify and save" once the Shopify part below says it is ready.
+ ngrok is connected. Don't paste anything into Meta yet:
+ Storemate still has to start. A "READY" message will appear below
+ when it's time.
 ${line}\n`);
   } catch (error) {
     console.log(`\nCouldn't connect ngrok: ${error?.message ?? error}`);
@@ -84,6 +81,38 @@ const child = spawn("npx", ["shopify", "app", "dev"], {
   shell: process.platform === "win32",
   env: process.env,
 });
+
+// Tell the merchant exactly when Meta's "Verify and save" will work: check our own webhook
+// through the public ngrok address (the same request Meta makes) until Storemate answers.
+if (listener && env.WHATSAPP_VERIFY_TOKEN) {
+  const callbackUrl = `${listener.url()}/webhooks/whatsapp`;
+  const probe = `${callbackUrl}?hub.mode=subscribe&hub.verify_token=${encodeURIComponent(env.WHATSAPP_VERIFY_TOKEN)}&hub.challenge=storemate-ready`;
+  const startedAt = Date.now();
+  const timer = setInterval(async () => {
+    if (Date.now() - startedAt > 15 * 60 * 1000) return clearInterval(timer);
+    try {
+      const res = await fetch(probe, {
+        headers: { "ngrok-skip-browser-warning": "1" },
+      });
+      if (res.ok && (await res.text()).trim() === "storemate-ready") {
+        clearInterval(timer);
+        const line = "#".repeat(72);
+        console.log(`\n\n${line}
+ READY: Storemate is running. Now go to Meta's "Configure Webhooks" screen:
+
+   Callback URL:  ${callbackUrl}
+   Verify token:  ${env.WHATSAPP_VERIFY_TOKEN}
+
+ Paste both, click "Verify and save", and keep this window open.
+ (You only need to do this once. Your ngrok address doesn't change.)
+${line}\n`);
+      }
+    } catch {
+      // not up yet
+    }
+  }, 3000);
+  child.on("exit", () => clearInterval(timer));
+}
 
 const stop = async (code = 0) => {
   if (listener) await listener.close().catch(() => undefined);
