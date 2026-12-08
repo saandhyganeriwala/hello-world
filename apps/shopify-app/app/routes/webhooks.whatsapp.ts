@@ -103,6 +103,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       config.whatsapp.appSecret,
     )
   ) {
+    console.warn(
+      config.whatsapp.appSecret
+        ? '[whatsapp] rejected a webhook: the signature check failed, so META_APP_SECRET does not match the Meta app sending webhooks. Copy it again from Meta App Dashboard > App settings > Basic > App secret, run "npm run configure", then restart.'
+        : '[whatsapp] rejected a webhook: META_APP_SECRET is not set. Run "npm run configure" and paste the App secret.',
+    );
     return new Response("Invalid signature", { status: 401 });
   }
   let body: WebhookBody;
