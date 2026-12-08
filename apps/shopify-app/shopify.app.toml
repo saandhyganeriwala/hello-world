@@ -7,7 +7,7 @@ embedded = true
 [access_scopes]
 # Requested at install. Others are optional scopes, requested in context when first needed
 # (see docs/03-shopify-api-surface.md).
-scopes = "read_products,write_products,read_publications,write_publications,read_inventory,write_inventory,read_locations,read_orders,read_themes"
+scopes = "read_products,write_products,read_publications,write_publications,read_inventory,write_inventory,read_locations,read_orders,read_themes,read_files,write_files"
 optional_scopes = [
   "read_shipping",
   "write_shipping",

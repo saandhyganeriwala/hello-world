@@ -81,6 +81,7 @@ That makes the install screen less alarming and gives each scope a clear reason 
 | `read_inventory`, `write_inventory`, `read_locations` | Install | Stock levels |
 | `read_orders` | Install | Weekly summaries, abandoned checkouts (verify that the pinned version needs no other scope for `abandonedCheckouts`) |
 | `read_themes` | Install | Read-only check that the app block or embed is installed |
+| `read_files`, `write_files` | Install | Uploading product photos (staged uploads) |
 | `read_shipping`, `write_shipping` | Optional | Delivery profiles and rates |
 | `read_discounts`, `write_discounts` | Optional | Discounts, recovery codes |
 | `read_online_store_pages`, `write_online_store_pages` | Optional | Pages |
