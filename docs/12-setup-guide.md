@@ -166,199 +166,130 @@ Later, before App Store submission (Partner Dashboard → Apps → Storemate):
 
 ---
 
-## Part C: Run Storemate on your computer and test it in the Shopify admin
+## Part C: Run Storemate and see it in your Shopify admin (beginner version)
 
-How the pieces connect while you test:
+### First, what are all these pieces?
 
-```
-Shopify admin  ──(tunnel the Shopify CLI creates for you)──►  Storemate on your computer (port 3000)
-WhatsApp/Meta  ──(your ngrok address, never changes)────────►  Storemate on your computer (port 3000)
-```
-
-You keep **three windows** open while testing: Docker Desktop (the database), the **app** terminal and the **ngrok** terminal.
-
-Commands below are for a Mac. Windows differences are noted as **Windows:**.
-
-### C1. Open a terminal
-
-- **Mac**: press Cmd + Space, type `Terminal`, press Enter.
-- **Windows**: press Start, type `PowerShell`, open **Windows PowerShell**.
-
-Type each command and press Enter. A line starting with `#` is a comment; you don't need to type it.
-
-### C2. Install the tools (one time)
-
-1. **Node.js 22**: go to nodejs.org → download the **LTS** installer (version 22 or newer) → run it. Check it worked:
-   ```bash
-   node -v      # should print v22.x or higher
-   ```
-2. **Git**: Mac: run `git --version`; if it isn't installed, macOS offers to install it, so accept. **Windows**: install from git-scm.com with the default options.
-3. **Docker Desktop**: download from docker.com/products/docker-desktop → install → **open Docker Desktop and leave it running** (whale icon in the menu bar / system tray).
-4. **Shopify CLI**:
-   ```bash
-   npm install -g @shopify/cli@latest
-   shopify version     # prints a version number
-   ```
-   If the Mac says "permission denied", run `sudo npm install -g @shopify/cli@latest` and enter your Mac password.
-5. **ngrok**:
-   - **Mac**: install Homebrew first if you don't have it (copy the one-line command from brew.sh, run it, and follow the "Next steps" it prints), then:
-     ```bash
-     brew install ngrok
-     ```
-   - **Windows**: `winget install ngrok.ngrok` in PowerShell, or install "ngrok" from the Microsoft Store.
-   - Check: `ngrok version`.
-
-### C3. Set up your ngrok account (one time)
-
-1. Go to **ngrok.com** → **Sign up** (free) → confirm your email.
-2. In the ngrok dashboard, open **Getting Started → Your Authtoken**. Copy the command shown there. It looks like:
-   ```bash
-   ngrok config add-authtoken 2abcDEF...your-token...
-   ```
-   Paste it in the terminal and press Enter. You should see `Authtoken saved to configuration file`.
-3. In the dashboard, open **Domains**. Free accounts get **one free address** that never changes, like `quiet-otter-1234.ngrok-free.app`. If the list is empty, click **New Domain** / **Create Domain** to claim it. **Copy this address**; it's your ngrok address from now on.
-
-### C4. Get the Storemate code (one time)
-
-```bash
-cd ~                       # your home folder (Windows: cd $HOME)
-git clone https://github.com/saandhyganeriwala/hello-world.git
-cd hello-world
-git checkout claude/eager-einstein-5fok7o
-cd apps/shopify-app
-npm install                # takes a minute or two
-```
-
-Every later command runs from this `apps/shopify-app` folder. To get back to it in a new terminal: `cd ~/hello-world/apps/shopify-app`.
-
-### C5. Database and settings (one time)
-
-1. Make sure Docker Desktop is running, then start the database:
-   ```bash
-   docker compose up -d
-   ```
-   The first time it downloads Postgres; then it prints `Started`.
-2. Create your settings file:
-   ```bash
-   cp .env.example .env       # Windows: copy .env.example .env
-   ```
-3. Make up a webhook password (the "verify token" for Meta):
-   ```bash
-   openssl rand -hex 16       # prints something like 4f9c1a...; copy it
-   ```
-   **Windows**: any random mix of 20+ letters and numbers works; type one yourself.
-4. Open `.env` in a text editor: run `open -e .env` on a Mac, or `notepad .env` on Windows. Fill in:
-
-   | Line | What to put |
-   |---|---|
-   | `DATABASE_URL=` | leave as it is |
-   | `SHOPIFY_API_KEY=`, `SHOPIFY_API_SECRET=`, `SHOPIFY_APP_URL=` | leave empty (the Shopify CLI fills them) |
-   | `WHATSAPP_DISPLAY_NUMBER=` | your WhatsApp number, e.g. `+91 98100 00000` |
-   | `WHATSAPP_PHONE_NUMBER_ID=` | from Meta API Setup (A8) |
-   | `WHATSAPP_ACCESS_TOKEN=` | the permanent token (A7) |
-   | `META_APP_SECRET=` | Meta App settings → Basic → App secret |
-   | `WHATSAPP_VERIFY_TOKEN=` | the password from step 3 |
-   | `ANTHROPIC_API_KEY=` | your Claude API key (console.anthropic.com → API keys) |
-   | `PLAN_OVERRIDE=` | `group` while testing (`solo` to see the Solo experience) |
-   | `SUPPORT_EMAIL=` | your support email |
-
-   Save and close the file. Never share it or commit it (git already ignores it).
-
-### C6. Start Storemate (every time you test) — terminal 1
-
-```bash
-cd ~/hello-world/apps/shopify-app
-npm run dev
-```
-
-The **first time** only:
-
-1. It asks you to log in: press Enter, log in to your Shopify Partner account in the browser that opens, then come back to the terminal.
-2. **"Create this project as a new app on Shopify?"** → choose **Yes, create it as a new app** → name it `Storemate`.
-3. **Which store?** → pick the dev store from Part B.
-4. If it asks to update the app URLs automatically → **Yes**.
-
-It then sets up the database, creates a secure Shopify tunnel by itself and starts the app. When it's ready you'll see a line like `Preview URL: https://...` and `Press p to open`.
-
-- Press **p**. Your dev store's admin opens and asks you to **install Storemate**. Review the permissions and click **Install**.
-- Storemate's **Home** page now shows inside the Shopify admin.
-- Leave this terminal running. Ctrl + C stops the app.
-
-The first run also adds your app's ID to `shopify.app.toml`. That's expected; keep it.
-
-### C7. Start ngrok (every time you test) — terminal 2
-
-Open a **second** terminal window (Cmd + N in Terminal, or a new PowerShell window) and run, using your address from C3:
-
-```bash
-ngrok http 3000 --url https://quiet-otter-1234.ngrok-free.app
-```
-
-You should see a screen with `Session Status  online` and
-`Forwarding  https://quiet-otter-1234.ngrok-free.app -> http://localhost:3000`. Leave it running.
-
-If ngrok says the `--url` flag is unknown (older version), use `--domain quiet-otter-1234.ngrok-free.app` instead, or update ngrok.
-
-**Check it works**: open this in your browser, with your address and your verify token:
+- **Storemate** is a small program. While you are testing, it runs **on your own computer**. Later it moves to an always-on cloud server.
+- **The Shopify admin** shows Storemate's pages (Home, Activity, Settings), but those pages actually come from the Storemate program on your computer.
+- **Terminal** is a window where you type short commands instead of clicking buttons. You'll type four commands in total.
+- **Shopify CLI** is a free helper program from Shopify. When Storemate starts, the CLI:
+  1. logs you in and creates the "Storemate" app in your Shopify account (first time only),
+  2. starts Storemate on your computer,
+  3. connects it to your test store, so Storemate appears inside your Shopify admin.
+  It is installed automatically with Storemate, so you don't install it yourself.
+- **ngrok** gives your computer a public web address, like a forwarding post box. Your computer can't normally be reached from the internet, but WhatsApp needs somewhere to deliver the messages people send to Storemate. Meta delivers them to your ngrok address (for example `quiet-otter-1234.ngrok-free.app`), and ngrok passes them on to Storemate on your computer. Storemate's start command opens ngrok for you, so you don't install it either.
+- **Neon** is a free online database: Storemate's notebook for settings, connected numbers and history.
+- **Your settings** (database address, keys, tokens) are saved in a file called `.env` on your computer only.
 
 ```
-https://quiet-otter-1234.ngrok-free.app/webhooks/whatsapp?hub.mode=subscribe&hub.verify_token=YOUR_VERIFY_TOKEN&hub.challenge=hello
+Your Shopify admin ──► (Shopify CLI connection) ──┐
+                                                  ├──► Storemate on your computer ──► Neon database
+WhatsApp messages  ──► (your ngrok address) ──────┘
 ```
 
-ngrok first shows a free-plan warning page; click **Visit Site**. The page should then show just **hello**.
+While you test, your computer must be on and the Terminal window open. When you close it, Storemate stops replying until you start it again.
 
-| You see | Meaning |
+### C1. Create the free accounts and copy what you need (websites only)
+
+Keep a note open and paste each item into it.
+
+1. **Database (Neon)**: go to neon.tech → **Sign up** → **Create project** (name `storemate`, region **Asia Pacific (Singapore)**) → click **Connect** → switch **Connection pooling** OFF → **copy** the connection string. It starts with `postgresql://`.
+2. **ngrok**: go to ngrok.com → **Sign up**.
+   - Copy your **authtoken**: dashboard → Getting Started → Your Authtoken → copy just the long token.
+   - Copy your **address**: dashboard → Domains. If the list is empty, click **Create Domain**. It looks like `quiet-otter-1234.ngrok-free.app`.
+3. **Claude key**: go to console.anthropic.com → **API keys** → **Create key** → copy it. It starts with `sk-ant-`.
+4. **From Meta** (Part A): Phone number ID, permanent access token, App secret, and your Storemate WhatsApp number.
+
+### C2. Install Node.js (one time)
+
+Go to **nodejs.org** → click the big **LTS** download button → open the downloaded file → click **Continue / Next** until it finishes. Node.js is what runs Storemate. This is the only program you install.
+
+### C3. Download Storemate (one time)
+
+1. Go to **github.com/saandhyganeriwala/hello-world** (log in to GitHub).
+2. Click the branch button (it says **main**) → choose **claude/eager-einstein-5fok7o**.
+3. Click the green **Code** button → **Download ZIP**.
+4. Open the downloaded ZIP; you get a folder (named like `hello-world-claude-eager-einstein-5fok7o`). Move it into your **Documents** folder.
+
+### C4. Open Terminal inside the Storemate folder
+
+- **Mac**:
+  1. Press Cmd + Space, type `Terminal`, press Enter.
+  2. Type `cd` followed by a **space** (don't press Enter yet).
+  3. In Finder, open the Storemate folder from C3, then the **apps** folder. **Drag the `shopify-app` folder** into the Terminal window; its location appears after `cd `.
+  4. Press Enter.
+- **Windows**: open the Storemate folder → **apps** → **shopify-app** in File Explorer → click the address bar at the top → type `powershell` → press Enter.
+
+### C5. Install Storemate's parts (one time)
+
+Type this and press Enter, then wait 1–3 minutes until it finishes:
+
+```
+npm install
+```
+
+(Warnings in yellow are normal.)
+
+### C6. Enter your settings (one time; run again to change anything)
+
+```
+npm run configure
+```
+
+It asks for each item from C1, one at a time, and says where to find it. Paste (Cmd + V on Mac, right-click on Windows) and press Enter. Press Enter on its own to skip something for now. It creates the WhatsApp "verify token" for you.
+
+### C7. Start Storemate
+
+```
+npm run storemate
+```
+
+1. A box appears with your **Callback URL** and **Verify token**. Keep this window open; you'll paste these into Meta in C8.
+2. The **first time**, the Shopify part asks a few questions. Use the arrow keys and Enter:
+   - **Log in**: press Enter; your browser opens. Log in to your Shopify Partner account, then come back to Terminal.
+   - **"Create this project as a new app on Shopify?"** → choose **Yes**, and name it `Storemate`.
+   - **Which store?** → choose your dev store from Part B.
+   - **Update URLs?** → **Yes**.
+3. When you see **"Press p to open"**, press **p**. Your browser opens your test store's admin and asks to **install Storemate**. Click **Install**.
+4. You're in: Storemate's **Home** page shows inside your Shopify admin.
+
+### C8. Paste the two values into Meta (one time)
+
+In the Meta "Configure Webhooks" screen:
+
+1. **Callback URL**: paste the Callback URL from the box in Terminal (it ends in `/webhooks/whatsapp`).
+2. **Verify token**: paste the Verify token from the box.
+3. Leave the certificate switch **off** → click **Verify and save**.
+4. Tick these fields: `messages`, `group_lifecycle_update`, `group_participants_update`, `group_settings_update`, `group_status_update`.
+5. **Publish the Meta app** (App settings → Basic → fill in the privacy policy URL, icon and category → Publish). Until then, real WhatsApp messages won't arrive.
+
+Your ngrok address never changes, so you only do this once.
+
+### C9. Try it
+
+1. In Storemate's Home page → **Connect your WhatsApp** → **Open WhatsApp** (or scan the QR code with your phone) → press send. The step turns green, and your phone gets a welcome message.
+2. Message Storemate on WhatsApp: "How were sales this week?"
+3. Send 2–3 product photos, then: "Cotton kurta, 799, sizes S M L, 10 each". Tap **Publish** when it asks.
+4. "Increase kurta price by 10%" → tap **Approve** → then send `UNDO`.
+
+### C10. Stopping and starting again
+
+- **Stop**: click the Terminal window and press **Ctrl + C**.
+- **Start again later**: open Terminal in the folder (C4), type `npm run storemate`, then press **p** when asked. You don't need to repeat the other steps.
+
+### C11. If something goes wrong
+
+Copy the last lines from the Terminal window (or take a screenshot) and send them to me. Common ones:
+
+| You see | Do this |
 |---|---|
-| `hello` | Everything is connected |
-| `Forbidden` | The verify token in the link doesn't match `.env`; fix `.env` and restart terminal 1 |
-| ngrok error `ERR_NGROK_8012` | Storemate isn't running; check terminal 1 |
-| `Blocked request. This host is not allowed` | Pull the latest code (`git pull`) and restart terminal 1 |
+| `npm: command not found` | Node.js isn't installed (C2), or close Terminal and open it again. |
+| `No settings yet` | Run `npm run configure`. |
+| `Couldn't connect ngrok` | Check the ngrok token and address: run `npm run configure` again. |
+| Meta: "callback URL couldn't be verified" | Storemate must be running (C7) when you click Verify and save. |
+| "Storemate needs an active plan" on WhatsApp | Run `npm run configure`, then restart; it sets the test plan automatically. |
 
-### C8. Connect Meta's webhook (one time)
+### Advanced (for developers)
 
-In the Meta App Dashboard (the "Configure Webhooks" screen, or Use cases → Customize → Configuration):
-
-1. **Callback URL**: `https://quiet-otter-1234.ngrok-free.app/webhooks/whatsapp` (your address)
-2. **Verify token**: your verify token from `.env`
-3. Leave "Attach a client certificate" **off**. Click **Verify and save**.
-4. Subscribe to the fields `messages`, `group_lifecycle_update`, `group_participants_update`, `group_settings_update`, `group_status_update`.
-5. **Publish the Meta app** (A14). Until it's published, Meta only sends test webhooks, not real messages from your phone.
-
-Because your ngrok address never changes, you won't need to change this again.
-
-### C9. Test checklist
-
-1. **Connect WhatsApp**: Home → step 1 → **Open WhatsApp** (or scan the QR with your phone) → send the prefilled message. The step turns green and your phone gets the welcome message.
-2. **Ask about sales**: "How were sales this week?"
-3. **Add a product**: send 2–3 photos, then "Cotton kurta, 799, sizes S M L, 10 each". You get a preview, a short summary and **Publish / Keep as draft** buttons. Tap **Publish**, then check Products in the admin.
-4. **Change a price**: "Increase kurta price by 10%" → **Approve** → check the product → reply `UNDO`.
-5. **Banner**: Home → "Show banners on your store" → **Open theme editor** → make sure **Storemate banner** is on → **Save**. Then send "Add a banner: Diwali sale 20% off till Sunday" → **Approve** → view the storefront (the dev store password is under Online Store → Preferences).
-6. **Shipping and discounts**: "Free shipping above 999", "Create a 10% code DIWALI10" → approve.
-7. **Activity** page: approvals and history with Undo. **Settings**: numbers, preferences, summaries.
-8. **Group plan** (`PLAN_OVERRIDE=group`): Home → **Create your team group**. This only works once the number has Official Business Account status (A13); before that you'll see "The group couldn't be created".
-
-Watch terminal 1 while testing: lines starting with `[whatsapp]`, `[agent]` or `[worker]` show what Storemate is doing, and errors appear there.
-
-### C10. Every time after the first
-
-1. Open Docker Desktop. The database starts with it; if not, run `docker compose up -d`.
-2. Terminal 1: `cd ~/hello-world/apps/shopify-app` then `npm run dev`, then press **p**.
-3. Terminal 2: `ngrok http 3000 --url https://<your-address>`.
-
-To get code updates: stop the app (Ctrl + C), run `git pull`, then `npm install` and `npm run dev`.
-
-### C11. If something doesn't work
-
-| Symptom | Fix |
-|---|---|
-| Meta says the callback URL couldn't be verified | Terminals 1 and 2 must both be running; the verify token must match `.env` exactly; restart terminal 1 after editing `.env`. |
-| Messages to the number get no reply | Publish the Meta app; check the `messages` field is subscribed; run the `subscribed_apps` call (A9.5); watch terminal 1 for `[whatsapp]` lines. |
-| "Storemate needs an active plan" | Set `PLAN_OVERRIDE=group` (or `solo`) in `.env` and restart terminal 1. |
-| "Sorry, something went wrong" replies | Check `ANTHROPIC_API_KEY`; terminal 1 shows the error. |
-| `Can't reach database server` | Open Docker Desktop, run `docker compose up -d`, restart terminal 1. |
-| `Port 3000 is already in use` | Another program uses port 3000. Close it, or restart the computer. |
-| Banner doesn't show | The app embed must be on and saved in the theme editor, and the banner approved. |
-
-### C12. Later: a hosted test server
-
-Once things work locally, deploy to Railway (or similar) with a Postgres database, set the same environment variables there plus `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`, `SHOPIFY_APP_URL`, and `SCOPES`, then run `shopify app deploy` and point Meta's webhook at the hosted URL. Then you no longer need ngrok or a computer that stays on.
+You can use a local database instead of Neon (`docker compose up -d` and the default `DATABASE_URL`), or run `npm run dev` and your own tunnel. See the app README.

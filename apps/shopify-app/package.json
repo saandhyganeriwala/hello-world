@@ -17,7 +17,9 @@
     "prisma": "prisma",
     "graphql-codegen": "graphql-codegen",
     "vite": "vite",
-    "typecheck": "react-router typegen && tsc --noEmit"
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "configure": "node scripts/configure.mjs",
+    "storemate": "node scripts/start.mjs"
   },
   "type": "module",
   "engines": {
@@ -46,7 +48,9 @@
     "vite-tsconfig-paths": "^6.0.4"
   },
   "devDependencies": {
+    "@ngrok/ngrok": "^1.8.0",
     "@shopify/api-codegen-preset": "^2.0.0",
+    "@shopify/cli": "^4.9.6",
     "@shopify/polaris-types": "1.0.1",
     "@types/eslint": "^9.6.1",
     "@types/node": "^25.5.2",

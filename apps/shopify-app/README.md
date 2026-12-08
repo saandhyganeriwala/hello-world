@@ -46,6 +46,16 @@ The setup guide can be hidden once complete and brought back from the Home sideb
 
 Full walkthrough (Meta, Shopify Partner account, tunnel, test checklist): [docs/12-setup-guide.md](../../docs/12-setup-guide.md).
 
+Easiest (no separate ngrok or Shopify CLI install, works with a free Neon database):
+
+```bash
+npm install
+npm run configure                # asks for each setting and writes .env
+npm run storemate                # opens the ngrok tunnel, then runs `shopify app dev`
+```
+
+Manual alternative:
+
 ```bash
 docker compose up -d             # local Postgres
 cp .env.example .env             # .env is loaded automatically; Shopify CLI values are never overridden
