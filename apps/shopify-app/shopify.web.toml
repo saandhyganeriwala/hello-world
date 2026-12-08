@@ -1,6 +1,8 @@
 name = "React Router"
 roles = ["frontend", "backend"]
 webhooks_path = "/webhooks/app/uninstalled"
+# Fixed local port so a second tunnel (ngrok, for WhatsApp webhooks) can point at the app.
+port = 3000
 
 [commands]
 predev = "npx prisma generate"

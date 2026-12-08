@@ -35,9 +35,19 @@ if (host === "localhost") {
   };
 }
 
+// Extra hosts allowed to reach the dev server: ngrok (WhatsApp webhooks in local development)
+// and anything listed in EXTRA_ALLOWED_HOSTS (comma-separated).
+const extraHosts = [
+  ".ngrok-free.app",
+  ".ngrok-free.dev",
+  ".ngrok.app",
+  ".ngrok.dev",
+  ...(process.env.EXTRA_ALLOWED_HOSTS?.split(",").map((h) => h.trim()).filter(Boolean) ?? []),
+];
+
 export default defineConfig({
   server: {
-    allowedHosts: [host],
+    allowedHosts: [host, ...extraHosts],
     cors: {
       preflightContinue: true,
     },

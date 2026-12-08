@@ -50,7 +50,8 @@ Full walkthrough (Meta, Shopify Partner account, tunnel, test checklist): [docs/
 docker compose up -d             # local Postgres
 cp .env.example .env             # .env is loaded automatically; Shopify CLI values are never overridden
 npm install
-npm run dev -- --tunnel-url https://<your-static-domain>.ngrok-free.app:3000
+npm run dev                      # terminal 1: Shopify CLI creates its own tunnel for the admin
+ngrok http 3000 --url https://<your-ngrok-domain>   # terminal 2: stable URL for Meta webhooks
 ```
 
 Without Partner credentials you can still check the screens:
