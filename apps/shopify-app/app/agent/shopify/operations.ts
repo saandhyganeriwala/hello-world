@@ -10,6 +10,27 @@ export const SHOP_CONTEXT = `#graphql
     publications(first: 20) { nodes { id name } }
   }`;
 
+export const SHOP_BASICS = `#graphql
+  query ShopBasics {
+    shop {
+      name
+      currencyCode
+      ianaTimezone
+    }
+  }
+`;
+
+export const PUBLICATIONS = `#graphql
+  query Publications {
+    publications(first: 20) {
+      nodes {
+        id
+        name
+      }
+    }
+  }
+`;
+
 export const SEARCH_PRODUCTS = `#graphql
   query SearchProducts($first: Int!, $query: String) {
     products(first: $first, query: $query, sortKey: UPDATED_AT, reverse: true) {

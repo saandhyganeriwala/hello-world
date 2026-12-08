@@ -3,7 +3,7 @@ import db from "../db.server";
 import { buildContext } from "../agent/prompt";
 import { openEpisode, runAgentTurn } from "../agent/loop.server";
 import { ShopClient } from "../agent/shopify/client.server";
-import { SHOP_CONTEXT } from "../agent/shopify/operations";
+import { PUBLICATIONS, SHOP_BASICS } from "../agent/shopify/operations";
 import type { ToolContext } from "../agent/tools/handlers.server";
 import type { Part } from "../agent/llm";
 import { localNow } from "../agent/util";
@@ -92,8 +92,41 @@ interface InboundPayload {
   context?: { from?: string; id?: string };
 }
 
-/** Processes all new messages of one conversation as a single assistant turn. */
+/**
+ * Processes all new messages of one conversation as a single assistant turn.
+ * Never fails silently: if anything goes wrong, the merchant gets a short reply and the log says why.
+ */
 export async function processConversationTurn(conversationKey: string) {
+  try {
+    await handleConversationTurn(conversationKey);
+  } catch (error) {
+    console.error(
+      `[agent] failed to handle a message in ${conversationKey}:`,
+      error,
+    );
+    await sendText(
+      destinationFromKey(conversationKey),
+      friendlyError(error),
+    ).catch(() => undefined);
+  }
+}
+
+/** Short reply for failures; in development it names the likely setup problem. */
+function friendlyError(error: unknown): string {
+  const text =
+    error instanceof Error ? `${error.name} ${error.message}` : String(error);
+  if (!config.isProduction) {
+    if (/api[_ -]?key|authentication|x-api-key|401|apiKey/i.test(text))
+      return "Storemate's AI isn't set up: the Claude API key is missing or wrong. Run `npm run configure`, paste the key, and restart.";
+    if (/credit balance|billing|402|insufficient/i.test(text))
+      return "Storemate's AI couldn't run: the Claude account has no credits. Add credits in the Claude Console, then try again.";
+    if (/access denied|scope|ACCESS_DENIED/i.test(text))
+      return "Storemate couldn't read your store: an access permission is missing. Open Storemate in your Shopify admin to refresh permissions, then try again.";
+  }
+  return "Sorry, something went wrong on my side. Please try again in a minute.";
+}
+
+async function handleConversationTurn(conversationKey: string) {
   const dest = destinationFromKey(conversationKey);
   const where: Prisma.WaMessageWhereInput =
     dest.kind === "group"
@@ -346,9 +379,8 @@ export async function processConversationTurn(conversationKey: string) {
       await runAgentTurn({ ctx, episodeId: episode.id, userParts, context })
     ).reply;
   } catch (error) {
-    console.error("[agent] turn failed", error);
-    reply =
-      "Sorry, something went wrong on my side. Please try again in a minute.";
+    console.error("[agent] turn failed:", error);
+    reply = friendlyError(error);
   }
 
   for (const preview of ctx.previews ?? [])
@@ -399,21 +431,38 @@ async function ensureShopFacts(
 ) {
   if (shop.currencyCode && shop.ianaTimezone && shop.onlineStorePublicationId)
     return;
-  const data = await api.query<{
-    shop: { name: string; currencyCode: string; ianaTimezone: string };
-    publications: { nodes: { id: string; name: string }[] };
-  }>(SHOP_CONTEXT);
-  const publication = data.publications.nodes.find(
-    (p) => p.name.toLowerCase() === "online store",
-  );
-  const update = {
-    name: shop.name ?? data.shop.name,
-    currencyCode: data.shop.currencyCode,
-    ianaTimezone: data.shop.ianaTimezone,
-    onlineStorePublicationId: publication?.id ?? null,
-  };
-  await db.shop.update({ where: { id: shop.id }, data: update });
-  Object.assign(shop, update);
+  const update: Record<string, string | null> = {};
+  if (!shop.currencyCode || !shop.ianaTimezone) {
+    const data = await api.query<{
+      shop: { name: string; currencyCode: string; ianaTimezone: string };
+    }>(SHOP_BASICS);
+    Object.assign(update, {
+      name: shop.name ?? data.shop.name,
+      currencyCode: data.shop.currencyCode,
+      ianaTimezone: data.shop.ianaTimezone,
+    });
+  }
+  // Optional: only needed for publishing; never block a reply on it.
+  if (!shop.onlineStorePublicationId) {
+    try {
+      const data = await api.query<{
+        publications: { nodes: { id: string; name: string }[] };
+      }>(PUBLICATIONS);
+      const publication = data.publications.nodes.find(
+        (p) => p.name.toLowerCase() === "online store",
+      );
+      if (publication) update.onlineStorePublicationId = publication.id;
+    } catch (error) {
+      console.warn(
+        "[agent] couldn't read sales channels (publishing may not work yet):",
+        error instanceof Error ? error.message : error,
+      );
+    }
+  }
+  if (Object.keys(update).length) {
+    await db.shop.update({ where: { id: shop.id }, data: update });
+    Object.assign(shop, update);
+  }
 }
 
 export async function sendApprovalPrompt(

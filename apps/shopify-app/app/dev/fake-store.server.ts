@@ -161,6 +161,20 @@ function handle(name: string, vars: Record<string, any>): unknown {
           nodes: [{ id: "gid://shopify/Publication/1", name: "Online Store" }],
         },
       };
+    case "ShopBasics":
+      return {
+        shop: {
+          name: "Kavya Ethnic Wear",
+          currencyCode: "INR",
+          ianaTimezone: "Asia/Kolkata",
+        },
+      };
+    case "Publications":
+      return {
+        publications: {
+          nodes: [{ id: "gid://shopify/Publication/1", name: "Online Store" }],
+        },
+      };
     case "SearchProducts": {
       const words = String(vars.query ?? "")
         .toLowerCase()
