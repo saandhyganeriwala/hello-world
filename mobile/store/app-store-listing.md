@@ -53,7 +53,7 @@ spreadsheet,excel,crm,orders,invoice,inventory,leads,ledger,khata,business,team,
 **Support URL:** https://crud.chat/contact
 **Marketing URL:** https://crud.chat
 **Version:** 1.0.0
-**Copyright:** 2026 Crud
+**Copyright:** 2026 Conservex Glasses Private Limited
 
 **Screenshots (use the v2 set, in numbered order):**
 - iPhone (Dynamic Island, medium display): the 6 images in `mobile/store/v2/iphone/` (1206×2622)

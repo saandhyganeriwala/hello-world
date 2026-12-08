@@ -72,13 +72,13 @@ ${(o.jsonld || []).map((j) => `<script type="application/ld+json">${JSON.stringi
 <header><div class="wrap"><a class="brand" href="/"><img src="${FAVICON}" width="28" height="28" alt=""><span>CRUD<b>.chat</b></span></a><nav><a href="/blog">Blog</a><a href="/#pricing">Pricing</a><a class="cta" href="/app">Try free</a></nav></div></header>
 <main><div class="wrap">${o.body}</div></main>
 <footer><div class="wrap"><nav aria-label="Site"><a href="/">Home</a><a href="/blog">Blog</a><a href="/#pricing">Pricing</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Cancellation &amp; refunds</a><a href="/shipping">Delivery</a></nav>
-<div>© 2026 Crud · CRUD.chat</div></div></footer>
+<div>© 2026 Conservex Glasses Private Limited · CRUD.chat</div></div></footer>
 <script>try{navigator.sendBeacon('/api/t',JSON.stringify({p:location.pathname,r:document.referrer,u:new URLSearchParams(location.search).get('utm_source')||''}))}catch(e){}</script>
 </body>
 </html>`;
 }
 
-const org = { "@type": "Organization", "@id": SITE + "/#org", name: "CRUD.chat", legalName: "Crud", url: SITE, logo: SITE + "/logo.png",
+const org = { "@type": "Organization", "@id": SITE + "/#org", name: "CRUD.chat", legalName: "Conservex Glasses Private Limited", url: SITE, logo: SITE + "/logo.png",
   email: "login@crud.chat", address: { "@type": "PostalAddress", streetAddress: "903, Raheja Willows, Lokhandwala, Kandivali East", addressLocality: "Mumbai", postalCode: "400101", addressRegion: "Maharashtra", addressCountry: "IN" } };
 
 export const seo = new Hono();
