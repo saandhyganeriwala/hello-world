@@ -44,11 +44,13 @@ The setup guide can be hidden once complete and brought back from the Home sideb
 
 ## Run locally
 
+Full walkthrough (Meta, Shopify Partner account, tunnel, test checklist): [docs/12-setup-guide.md](../../docs/12-setup-guide.md).
+
 ```bash
-cp .env.example .env            # fill in DATABASE_URL at minimum
+docker compose up -d             # local Postgres
+cp .env.example .env             # .env is loaded automatically; Shopify CLI values are never overridden
 npm install
-npx prisma migrate deploy
-npm run dev                      # shopify app dev: needs your Partner account and a dev store
+npm run dev -- --tunnel-url https://<your-static-domain>.ngrok-free.app:3000
 ```
 
 Without Partner credentials you can still check the screens:

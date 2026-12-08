@@ -1,3 +1,4 @@
+import "../env.server";
 /** Server configuration read from the environment. Every value is optional in development. */
 export const config = {
   shopifyApiKey: process.env.SHOPIFY_API_KEY ?? "",
@@ -14,7 +15,7 @@ export const config = {
     accessToken: process.env.WHATSAPP_ACCESS_TOKEN ?? "",
     appSecret: process.env.META_APP_SECRET ?? "",
     verifyToken: process.env.WHATSAPP_VERIFY_TOKEN ?? "",
-    graphVersion: process.env.WHATSAPP_GRAPH_VERSION ?? "v24.0",
+    graphVersion: process.env.WHATSAPP_GRAPH_VERSION ?? "v27.0",
     /** Approved template names, used for business-initiated messages outside the 24-hour window. */
     templates: {
       language: process.env.WHATSAPP_TEMPLATE_LANGUAGE ?? "en",

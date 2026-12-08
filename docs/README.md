@@ -18,6 +18,7 @@ Target price: ₹499/month or less. Cost and reliability come before raw model i
 | 9 | [09-implementation-plan.md](09-implementation-plan.md) | Milestones and the first sprint |
 | 10 | [10-risks.md](10-risks.md) | Risks, App Store review concerns, mitigations |
 | 11 | [11-groups-plans-and-llms.md](11-groups-plans-and-llms.md) | WhatsApp Groups API facts, Solo/Group plans, switching LLMs |
+| 12 | [12-setup-guide.md](12-setup-guide.md) | Step by step: WhatsApp Cloud API number, Shopify Partner account, first test in the admin |
 
 ## How we read the brief
 
