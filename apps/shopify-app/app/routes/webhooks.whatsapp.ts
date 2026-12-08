@@ -116,12 +116,27 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     for (const change of entry.changes ?? []) {
       const value = change.value;
       if (!value) continue;
+      const counts = [
+        value.messages?.length ? `${value.messages.length} message(s)` : "",
+        value.groups?.length ? `${value.groups.length} group event(s)` : "",
+        value.statuses?.length
+          ? `${value.statuses.length} status update(s)`
+          : "",
+      ].filter(Boolean);
+      if (counts.length)
+        console.info(
+          `[whatsapp] webhook received: ${counts.join(", ")} for number id ${value.metadata?.phone_number_id ?? "?"}`,
+        );
       if (
         config.whatsapp.phoneNumberId &&
         value.metadata?.phone_number_id &&
         value.metadata.phone_number_id !== config.whatsapp.phoneNumberId
-      )
+      ) {
+        console.warn(
+          `[whatsapp] ignored: this message was sent to number id ${value.metadata.phone_number_id}, but WHATSAPP_PHONE_NUMBER_ID is ${config.whatsapp.phoneNumberId}. Run "npm run configure" and enter the Phone number ID of the number you are messaging.`,
+        );
         continue;
+      }
 
       for (const event of value.groups ?? []) {
         try {
